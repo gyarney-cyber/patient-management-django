@@ -1,0 +1,48 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Front desk</p>
+    <h1>Find a chart, or open a new one.</h1>
+    <p class="lede">Search by name or unique ID before you register anyone. If the chart is missing, add the patient, then book the visit.</p>
+    <div class="action-buttons">
+        <a href="{% url 'addUserInfo' %}" class="btn btn-primary">Register</a>
+        <a href="{% url 'fetchUserInfo' %}" class="btn btn-secondary">Check</a>
+    </div>
+</section>
+
+<section class="stats">
+    <article>
+        <span>Patients on file</span>
+        <strong>{{ patient_count }}</strong>
+    </article>
+    <article>
+        <span>Upcoming visits</span>
+        <strong>{{ upcoming_count }}</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Next on the board</h2>
+        <a href="{% url 'appointment_calendar' %}">Open calendar</a>
+    </div>
+    {% if upcoming %}
+    <ul class="visit-list">
+        {% for visit in upcoming %}
+        <li>
+            <time>{{ visit.starts_at|date:"D, M j · g:i a" }}</time>
+            <div>
+                <strong>{{ visit.patient.full_name }}</strong>
+                <span>{{ visit.patient.uniqueID }} · {{ visit.clinician.name }} · {{ visit.reason }}</span>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No upcoming visits. <a href="{% url 'schedule_appointment' %}">Schedule one</a> after the patient is registered.</p>
+    {% endif %}
+</section>
+{% endblock %}

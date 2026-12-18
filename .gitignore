@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.pma/
+venv/
+env/
+
+# Local database and secrets
+db.sqlite3
+*.sqlite3
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Course handout (not redistributed)
+*.pdf
+
+# Django
+staticfiles/
+media/
+*.log

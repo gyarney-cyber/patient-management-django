@@ -1,0 +1,95 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Check Patient{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <p class="eyebrow">Lookup</p>
+    <h1>Check registration</h1>
+    <p class="lede">Search by first name, last name, full name, or unique ID.</p>
+
+    {% if not_found %}
+    <div class="message message-error">Patient not found. No record matches that name or unique ID.</div>
+    {% endif %}
+
+    <form method="post" class="stack">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.errors %}<small>{{ field.errors.0 }}</small>{% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn btn-secondary">Search</button>
+    </form>
+
+    {% if matches %}
+    <h2>{{ matches|length }} matches</h2>
+    <ul class="visit-list">
+        {% for match in matches %}
+        <li>
+            <div>
+                <strong>{{ match.full_name }}</strong>
+                <span>{{ match.uniqueID }} · {{ match.date_of_birth|date:"F j, Y" }}</span>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="query" value="{{ match.uniqueID }}">
+                <button type="submit" class="text-btn">Open</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if patient %}
+    <h2>Name on the chart</h2>
+    <form method="post" action="{% url 'update_patient_name' patient.uniqueID %}" class="stack">
+        {% csrf_token %}
+        {% for field in name_form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.errors %}<small>{{ field.errors.0 }}</small>{% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn btn-secondary">Save name</button>
+    </form>
+    <form method="post" action="{% url 'remove_patient' patient.uniqueID %}" class="stack">
+        {% csrf_token %}
+        <button type="submit" class="text-btn">Remove this patient</button>
+    </form>
+    <dl class="facts">
+        <div>
+            <dt>Name</dt>
+            <dd>{{ patient.full_name }}</dd>
+        </div>
+        <div>
+            <dt>Unique ID</dt>
+            <dd>{{ patient.uniqueID }}</dd>
+        </div>
+        <div>
+            <dt>Date of birth</dt>
+            <dd>{{ patient.date_of_birth|date:"F j, Y" }}</dd>
+        </div>
+    </dl>
+    <h2>Visits</h2>
+    {% if appointments %}
+    <ul class="visit-list">
+        {% for visit in appointments %}
+        <li>
+            <time>{{ visit.starts_at|date:"M j, Y · g:i a" }}</time>
+            <div>
+                <strong>{{ visit.get_status_display }}</strong>
+                <span>{{ visit.clinician.name }} · {{ visit.reason }}</span>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No visits yet. <a href="{% url 'schedule_appointment' %}">Schedule one</a>.</p>
+    {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

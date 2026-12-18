@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Patient Management{% endblock %} · AB Hospital</title>
+    <link rel="stylesheet" href="{% static 'commoninfo/styles.css' %}">
+</head>
+<body>
+    <div class="shell">
+        <header class="mast">
+            <a class="brand" href="{% url 'index' %}">
+                <span class="mark" aria-hidden="true">AB</span>
+                <span>
+                    <strong>AB Hospital</strong>
+                    <em>Reception</em>
+                </span>
+            </a>
+            <nav class="nav">
+                <a href="{% url 'addUserInfo' %}">Register</a>
+                <a href="{% url 'fetchUserInfo' %}">Check</a>
+                <a href="{% url 'schedule_appointment' %}">Schedule</a>
+                <a href="{% url 'appointment_calendar' %}">Calendar</a>
+                <a href="{% url 'appointment_board' %}">Board</a>
+                <a href="{% url 'staff_names' %}">Names</a>
+            </nav>
+        </header>
+        <main class="stage">
+            {% block content %}{% endblock %}
+        </main>
+        <footer class="foot">Independent study build · coursework exercise, not a hospital system</footer>
+    </div>
+</body>
+</html>

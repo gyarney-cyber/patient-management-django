@@ -1,0 +1,30 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Schedule{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <p class="eyebrow">Appointments</p>
+    <h1>Schedule a visit</h1>
+    <p class="lede">The patient must already be registered. A clinician cannot hold two scheduled visits that overlap.</p>
+
+    {% if created %}
+    <div class="message message-success">
+        Visit booked for {{ created.patient.full_name }} with {{ created.clinician.name }}
+        on {{ created.starts_at|date:"F j, Y" }} at {{ created.starts_at|date:"g:i a" }}.
+    </div>
+    {% endif %}
+
+    <form method="post" class="stack">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.errors %}<small>{{ field.errors.0 }}</small>{% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Book visit</button>
+    </form>
+</section>
+{% endblock %}

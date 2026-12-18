@@ -1,0 +1,65 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Names{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Directory</p>
+    <h1>Names</h1>
+    <p class="lede">Add a clinician, or remove a patient or clinician from the desk list.</p>
+
+    {% if error_message %}
+    <div class="message message-error">{{ error_message }}</div>
+    {% endif %}
+
+    <h2>Add a clinician</h2>
+    <form method="post" class="stack">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.errors %}<small>{{ field.errors.0 }}</small>{% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Add name</button>
+    </form>
+
+    <h2>Clinicians</h2>
+    <ul class="visit-list">
+        {% for clinician in clinicians %}
+        <li>
+            <div>
+                <strong>{{ clinician.name }}</strong>
+                <span>{{ clinician.specialty }}</span>
+            </div>
+            <form method="post" action="{% url 'remove_clinician' clinician.id %}">
+                {% csrf_token %}
+                <button type="submit" class="text-btn">Remove</button>
+            </form>
+        </li>
+        {% empty %}
+        <li><p class="empty">No clinicians yet.</p></li>
+        {% endfor %}
+    </ul>
+
+    <h2>Patients</h2>
+    <ul class="visit-list">
+        {% for patient in patients %}
+        <li>
+            <div>
+                <strong>{{ patient.full_name }}</strong>
+                <span>{{ patient.uniqueID }}</span>
+            </div>
+            <a href="{% url 'patient_chart' patient.uniqueID %}">Edit</a>
+            <form method="post" action="{% url 'remove_patient' patient.uniqueID %}">
+                {% csrf_token %}
+                <button type="submit" class="text-btn">Remove</button>
+            </form>
+        </li>
+        {% empty %}
+        <li><p class="empty">No patients yet. <a href="{% url 'addUserInfo' %}">Register one</a>.</p></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

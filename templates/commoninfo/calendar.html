@@ -1,0 +1,32 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Calendar{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Visits</p>
+    <div class="cal-nav">
+        <a class="btn btn-secondary" href="{% url 'appointment_calendar' %}?year={{ previous.year }}&month={{ previous.month }}">Previous</a>
+        <h1>{{ month_label }}</h1>
+        <a class="btn btn-secondary" href="{% url 'appointment_calendar' %}?year={{ next_month.year }}&month={{ next_month.month }}">Next</a>
+    </div>
+    <div class="weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    {% for week in weeks %}
+    <div class="week">
+        {% for day in week %}
+        <div class="day{% if not day.in_month %} out{% endif %}{% if day.is_today %} today{% endif %}">
+            <div class="num">{{ day.date.day }}</div>
+            {% for visit in day.visits %}
+            <a class="slot" href="{% url 'patient_chart' visit.patient.uniqueID %}">
+                {{ visit.starts_at|date:"g:i a" }} {{ visit.patient.full_name }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    <p class="empty"><a href="{% url 'schedule_appointment' %}">Schedule a visit</a> · <a href="{% url 'appointment_board' %}">Open the board</a></p>
+</section>
+{% endblock %}

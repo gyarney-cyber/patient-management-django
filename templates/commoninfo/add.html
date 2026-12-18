@@ -1,0 +1,30 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Register Patient{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <p class="eyebrow">New chart</p>
+    <h1>Register a patient</h1>
+    <p class="lede">The unique ID becomes the login username stored in Django’s user table. Date of birth is stored on the patient record.</p>
+
+    {% if success_message %}
+    <div class="message message-success">{{ success_message }}</div>
+    {% endif %}
+    {% if error_message %}
+    <div class="message message-error">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="post" class="stack">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.errors %}<small>{{ field.errors.0 }}</small>{% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</section>
+{% endblock %}

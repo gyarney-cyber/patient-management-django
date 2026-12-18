@@ -1,0 +1,40 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Appointment board{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Day board</p>
+    <h1>Appointments</h1>
+    <div class="filters">
+        <a class="{% if status == 'scheduled' %}on{% endif %}" href="?status=scheduled">Scheduled</a>
+        <a class="{% if status == 'cancelled' %}on{% endif %}" href="?status=cancelled">Cancelled</a>
+        <a class="{% if status == 'completed' %}on{% endif %}" href="?status=completed">Completed</a>
+        <a class="{% if status == 'all' %}on{% endif %}" href="?status=all">All</a>
+    </div>
+
+    {% if appointments %}
+    <ul class="visit-list">
+        {% for visit in appointments %}
+        <li>
+            <time>{{ visit.starts_at|date:"D, M j · g:i a" }}</time>
+            <div>
+                <strong>{{ visit.patient.full_name }} · {{ visit.patient.uniqueID }}</strong>
+                <span>{{ visit.clinician.name }} · {{ visit.duration_minutes }} min · {{ visit.reason }}</span>
+            </div>
+            {% if visit.status == "scheduled" %}
+            <form method="post" action="{% url 'cancel_appointment' visit.id %}">
+                {% csrf_token %}
+                <button type="submit" class="text-btn">Cancel</button>
+            </form>
+            {% else %}
+            <em class="pill">{{ visit.get_status_display }}</em>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nothing in this view. <a href="{% url 'schedule_appointment' %}">Schedule a visit</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}
