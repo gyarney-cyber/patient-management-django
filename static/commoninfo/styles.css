@@ -246,6 +246,7 @@ input, select {
 }
 
 .empty { color: var(--muted); }
+.empty a { color: var(--pine); }
 .foot { margin-top: 1.5rem; color: var(--muted); font-size: 0.8rem; }
 
 @media (max-width: 720px) {

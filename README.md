@@ -107,6 +107,10 @@ Captured from the local development server.
 
 ![Appointment board](docs/screenshots/board.png)
 
+![December calendar](docs/screenshots/calendar.png)
+
+![Names directory](docs/screenshots/names.png)
+
 ## Setup
 
 Requires Python 3.14.
